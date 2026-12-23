@@ -1,0 +1,2 @@
+# Only administrative users, only the local keyboard/display UI, no arguments.
+%sudo ALL=(root) NOPASSWD: /usr/lib/travelrouter/launch ""

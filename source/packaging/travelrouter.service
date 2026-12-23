@@ -1,0 +1,20 @@
+[Unit]
+Description=Travel Router session for Cardputer Zero
+After=NetworkManager.service nftables.service travelrouter-vpn-restore.service
+Requires=NetworkManager.service
+
+[Service]
+Type=simple
+UMask=0077
+WorkingDirectory=/usr/lib/travelrouter
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/python3 -EsB /usr/lib/travelrouter/router.py
+ExecStopPost=/usr/bin/python3 -EsB /usr/lib/travelrouter/router.py --restore
+KillMode=mixed
+TimeoutStopSec=95s
+Restart=no
+PrivateTmp=yes
+PrivateMounts=yes
+# The folder picker uses normal users' SD-card home directories.
+InaccessiblePaths=-/root -/run/user
+NoNewPrivileges=yes

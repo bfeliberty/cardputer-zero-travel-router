@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /usr/lib/travelrouter || exit 1
+exec /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LANG=C.UTF-8 /usr/bin/python3 -EsB /usr/lib/travelrouter/app.py

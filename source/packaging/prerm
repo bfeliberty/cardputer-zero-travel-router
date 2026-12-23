@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then
+    systemctl stop travelrouter.service
+    if [ "$1" = remove ]; then
+        systemctl disable travelrouter-vpn-restore.service
+    fi
+fi
+exit 0

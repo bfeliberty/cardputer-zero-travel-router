@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# Release archives use reproducible timestamps. Refresh bytecode by content,
+# including modules whose version changed without changing their length.
+/usr/bin/python3 -m compileall -q -f --invalidation-mode checked-hash /usr/lib/travelrouter
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl enable travelrouter-vpn-restore.service
+fi
+exit 0

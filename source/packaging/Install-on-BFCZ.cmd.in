@@ -1,0 +1,37 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+title Travel Router - Install on Cardputer Zero
+set "PKG=@PACKAGE@"
+set "TR_INSTALL_DIR=%~dp0"
+echo Travel Router @VERSION@ for Cardputer Zero
+echo Stop sharing and close Travel Router on the Cardputer before upgrading.
+echo Use the Cardputer username and the hostname or IPv4 address that work with SSH.
+echo.
+if not exist "%~dp0%PKG%" goto missing
+where.exe /q scp.exe
+if errorlevel 1 goto no_openssh
+where.exe /q ssh.exe
+if errorlevel 1 goto no_openssh
+powershell.exe -NoLogo -NoProfile -Command ^
+  "$ErrorActionPreference='Stop'; try {" ^
+  "$login=Read-Host 'Cardputer SSH username'; $device=Read-Host 'Cardputer hostname or IPv4 address';" ^
+  "if ($login -cnotmatch '^[A-Za-z_][A-Za-z0-9_.-]{0,63}$') {throw 'Enter a valid SSH username.'};" ^
+  "if ($device.Length -gt 253 -or $device -notmatch '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$') {throw 'Enter an IPv4 address or DNS hostname, such as cardputer.local.'};" ^
+  "$pkg=$env:PKG; $target=$login+'@'+$device; $local=Join-Path $env:TR_INSTALL_DIR $pkg;" ^
+  "Write-Host ('Copying package to '+$target+' ...'); & scp.exe -- $local ($target+':'+$pkg); if ($LASTEXITCODE -ne 0) {throw 'Copy failed. Check the SSH target and authentication.'};" ^
+  "Write-Host 'Installing and running the hardware check ...'; & ssh.exe -t -- $target ('sudo apt-get install ./'+$pkg+' && sudo travelrouter-check'); if ($LASTEXITCODE -ne 0) {throw 'Review the SSH, installation or hardware check message above.'};" ^
+  "Write-Host 'Open Travel Router in APPLaunch.'; exit 0 } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }"
+set "TR_RESULT=%ERRORLEVEL%"
+pause
+exit /b %TR_RESULT%
+
+:missing
+echo Could not find %PKG% next to this installer.
+echo Use Extract All on the Windows release ZIP, then open this installer in the extracted folder.
+pause
+exit /b 1
+
+:no_openssh
+echo Windows OpenSSH Client is required. Enable it in Windows Optional Features, then try again.
+pause
+exit /b 1

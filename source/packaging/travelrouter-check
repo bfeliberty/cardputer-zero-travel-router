@@ -1,0 +1,4 @@
+#!/bin/sh
+cd /usr/lib/travelrouter || exit 1
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+exec /usr/bin/python3 -EsB /usr/lib/travelrouter/check.py

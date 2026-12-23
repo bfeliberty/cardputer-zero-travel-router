@@ -1,0 +1,16 @@
+[Unit]
+Description=Restore the previous Tailscale exit node after an interrupted Travel Router session
+After=tailscaled.service
+ConditionPathExists=/var/lib/travelrouter/vpn-restore.json
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=/usr/lib/travelrouter
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/python3 -EsB /usr/lib/travelrouter/router.py --restore-vpn
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

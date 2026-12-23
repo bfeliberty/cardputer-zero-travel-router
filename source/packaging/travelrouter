@@ -1,0 +1,6 @@
+#!/bin/sh
+cd / || exit 1
+if [ "$(id -u)" = 0 ]; then
+    exec /usr/lib/travelrouter/launch
+fi
+exec /usr/bin/sudo -n -- /usr/lib/travelrouter/launch

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Travel Router
+Comment=Share Wi-Fi or Ethernet with your devices
+Exec=/usr/bin/travelrouter
+Icon=share/images/travelrouter.png
+Terminal=false
+Categories=Utility;Network;
+StartupNotify=false
